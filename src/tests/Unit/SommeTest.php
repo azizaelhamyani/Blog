@@ -3,14 +3,13 @@
 namespace Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-
+use App\Services\SommeService;
 class SommeTest extends TestCase
 {
-    /**
-     * A basic unit test example.
-     */
-    public function test_example(): void
+    
+    public function test_add_is_working(): void
     {
-        $this->assertTrue(true);
+        $service = new SommeService();
+        $this->assertEquals(11,$service->somme(4,7));
     }
 }

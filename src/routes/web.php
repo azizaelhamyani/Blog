@@ -7,4 +7,4 @@ Route::get('/', function () {
 });
 
 
-Route::get('/somme/{x}/{y}', [SommeController::class, 'index']);
+Route::get('/somme', [SommeController::class, 'calculer']);

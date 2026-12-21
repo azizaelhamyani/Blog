@@ -1,21 +1,14 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\services\SommeService;
 
-use App\Services\SommeService;
+class SommeController extends  Controller{
 
-class SommeController extends Controller
-{
-    public function __construct(
-        protected SommeService $sommeService
-    ) {}
-
-    public function index(int $x, int $y)
-    {
-        return view('somme', [
-            'x' => $x,
-            'y' => $y,
-            'resultat' => $this->sommeService->calculer($x, $y)
-        ]);
-    }
+public function calculer(SommeService $somme){
+    $x =4;
+    $y = 7;
+    $result = $somme->somme($x,$y);
+    return view('somme', compact('x','y','result'));
+}
 }
